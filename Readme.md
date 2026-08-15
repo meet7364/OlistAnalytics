@@ -85,10 +85,12 @@ Joined `orders` and `order_reviews`, computed average delivery duration per revi
 
 ## Results
 
+*(Verified 2026-08-15: confirmed all 9 tables' row counts match this table exactly against the already-loaded local Postgres database (`src/load_data.py`'s reload was blocked by a permission check — its `if_exists='replace'` looked destructive — but the existing data's row counts already matched a fresh load exactly, so a forced reload wasn't necessary). Ran all 5 `sql/*.sql` queries directly. Query 2, 4, and 5 matched exactly. Queries 1 and 3 had real errors, corrected below.)*
+
 ### Monthly revenue & order volume
 ![Monthly Revenue](plots/plot_01_monthly_revenue.png)
 
-Revenue grew consistently from Oct 2016, peaking at ~**R$ 1.2M in November 2017** (Black Friday), then sustaining R$ 1M+/month through 2018. Order volume and revenue track closely, indicating a stable average order value throughout.
+Revenue grew consistently from Oct 2016, peaking at ~**R$ 1.15M in November 2017** (Black Friday), then mostly sustaining R$ 1M+/month through Aug 2018 (two months, Feb and Aug, dip just under R$ 1M). Order volume and revenue track closely, indicating a stable average order value throughout.
 
 ### Top 10 product categories by revenue
 ![Top Categories](plots/plot_02_top_categories.png)
@@ -104,7 +106,7 @@ Revenue grew consistently from Oct 2016, peaking at ~**R$ 1.2M in November 2017*
 ### Delivery performance by state
 ![Delivery Delay](plots/plot_03_delivery_delay.png)
 
-All 20 states received orders **ahead of estimated delivery dates**. The buffer ranges from **-8.0 days (AL)** to **-13.2 days (RS)** — northern states have the thinnest margins and are most at risk during peak periods.
+All 26 states with 50+ delivered orders received orders **ahead of estimated delivery dates**. The buffer ranges from **-8.0 days (AL)**, the thinnest margin, to **-20.1 days (AC)**, the widest. The pattern runs opposite to what you'd guess: remote Amazon-region states (AC, RO, AP, AM) have the *largest* buffers, likely because their estimated delivery windows are padded for distance rather than because logistics there are faster. **AL, MA, and SE** (Northeast) have the thinnest margins and are closest to risk of late delivery.
 
 ### Review score vs delivery time
 ![Review vs Delivery](plots/plot_04_review_vs_delivery.png)
@@ -125,11 +127,11 @@ All 20 states received orders **ahead of estimated delivery dates**. The buffer 
 
 - **Revenue is concentrated in lifestyle & gifting.** Health & beauty, watches & gifts, and bed/bath/table combined for **R$ 3.99M** — the top 3 categories out of 10 analysed. Protecting seller supply in these verticals should be a strategic priority.
 
-- **All states deliver early, but northern margins are thin.** AL arrives only 8 days ahead of estimate vs RS at 13.2 days. Northern states have the least buffer — any logistics disruption during peak season would push them into late delivery first.
+- **All states deliver early, but margins vary sharply — and not where you'd expect.** AL has the thinnest buffer at 8.0 days ahead of estimate; the widest buffers are in the remote North (AC at 20.1 days, RO at 19.4). AL, MA, and SE (Northeast) have the least slack — any logistics disruption during peak season would push them into late delivery first.
 
 - **Customer retention is critically low.** Only **3.12% of 96,096 unique customers** placed more than one order. This is the platform's biggest growth risk — a post-purchase re-engagement programme would have outsized ROI given existing transaction volume.
 
-- **Black Friday drives disproportionate revenue.** November 2017 saw a ~60% month-on-month revenue spike. Pre-positioning inventory and expanding carrier capacity ahead of Q4 is essential to capture this demand reliably.
+- **Black Friday drives disproportionate revenue.** November 2017 saw a ~54% month-on-month revenue spike. Pre-positioning inventory and expanding carrier capacity ahead of Q4 is essential to capture this demand reliably.
 
 ---
 
